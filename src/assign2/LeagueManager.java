@@ -2,7 +2,6 @@ package assign2;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-
 public class LeagueManager {
 	private Map<String, Team> teams = new HashMap<>();
     private Map<String, Player> players = new HashMap<>();
@@ -17,13 +16,10 @@ public class LeagueManager {
     private int fixtureCounter = 1;
     private int matchCounter = 1;
     private int discCounter = 1;
-
     public static void main(String[] args) {
         LeagueManager app = new LeagueManager();
         app.run();
     }
-
-
     private void run() {
         while (true) {
             System.out.println("\n=== Sports League Menu ===");
@@ -57,7 +53,6 @@ public class LeagueManager {
             }
         }
     }
-
     private void addTeam() {
         System.out.print("Team name: ");
         String name = scanner.nextLine().trim();
@@ -66,13 +61,11 @@ public class LeagueManager {
         addTeamInternal(id, name);
         System.out.println("Added team " + name + " with id " + id);
     }
-
     private void addTeamInternal(String id, String name) {
         Team t = new Team(id, name);
         teams.put(id, t);
         standings.put(id, new Standing(t));
     }
-
     private void addPlayer() {
         if (teams.isEmpty()) { System.out.println("Create teams first."); return; }
         System.out.print("Player name: ");
@@ -90,14 +83,12 @@ public class LeagueManager {
         addPlayerInternal(id, name, jersey, pos, teamId);
         System.out.println("Added player " + name + " id " + id);
     }
-
     private void addPlayerInternal(String id, String name, int jersey, String pos, String teamId) {
         Player p = new Player(id, name, jersey, pos, teamId);
         players.put(id, p);
         Team t = teams.get(teamId);
         if (t != null) t.addPlayer(p);
     }
-
     private void createFixture() {
         if (teams.size() < 2) { System.out.println("Need at least 2 teams."); return; }
         System.out.println("Available teams:");
@@ -172,7 +163,6 @@ public class LeagueManager {
         System.out.println("Result recorded: " + match.getFixture().getHome().getName() + " " + r);
         updateStandings(match.getFixture().getHome(), match.getFixture().getAway(), r);
     }
-
     private void updateStandings(Team home, Team away, Result r) {
         Standing hs = standings.get(home.getId());
         Standing as = standings.get(away.getId());
@@ -184,7 +174,6 @@ public class LeagueManager {
         as.updateFromMatch(r.getAwayGoals(), r.getHomeGoals());
         System.out.println("Standings updated.");
     }
-
     private void viewStandings() {
         if (standings.isEmpty()) { System.out.println("No standings."); return; }
         List<Standing> list = new ArrayList<>(standings.values());
@@ -218,14 +207,12 @@ public class LeagueManager {
         disciplinaryRecord.addEntry(entry);
         System.out.println("Disciplinary record added: " + entry);
     }
-
     private void viewDisciplinaryLog() {
         List<DisciplinaryEntry> all = disciplinaryRecord.getAll();
         if (all.isEmpty()) { System.out.println("No disciplinary records."); 
         return; }
         all.forEach(e -> System.out.println(e.toString()));
     }
-
     private int parseIntInput(String s, int defaultVal) {
         try { return Integer.parseInt(s); } catch (Exception e) { 
         	return defaultVal; }

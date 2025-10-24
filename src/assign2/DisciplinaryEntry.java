@@ -1,7 +1,6 @@
 package assign2;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
 public class DisciplinaryEntry {
 	private String id;
     private String teamId;
@@ -9,7 +8,6 @@ public class DisciplinaryEntry {
     private String type;
     private String notes;
     private LocalDateTime dateTime;
-
     public DisciplinaryEntry(String id, String teamId, String playerId, String type, String notes, LocalDateTime dateTime) {
         this.id = id;
         this.teamId = teamId;
@@ -18,14 +16,12 @@ public class DisciplinaryEntry {
         this.notes = notes;
         this.dateTime = dateTime;
     }
-
     public String getId() { return id; }
     public String getTeamId() { return teamId; }
     public String getPlayerId() { return playerId; }
     public String getType() { return type; }
     public String getNotes() { return notes; }
     public LocalDateTime getDateTime() { return dateTime; }
-
     @Override
     public String toString() {
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
